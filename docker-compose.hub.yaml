@@ -1,0 +1,27 @@
+# ===============================================================
+#  OPTION B — images pré-construites tirées depuis Docker Hub
+#  Usage : docker compose -f docker-compose.hub.yaml up -d
+#
+#  -> remplacez DOCKERHUB_USER par votre identifiant Docker Hub
+#     (ou exportez la variable : export DOCKERHUB_USER=monlogin)
+#  -> aucun volume ici : le code est DANS l'image, l'EC2 n'a pas
+#     besoin du dépôt, seulement de ce fichier + un .env
+# ===============================================================
+services:
+  api:
+    container_name: house_prices_api
+    image: ${DOCKERHUB_USER:?Définir DOCKERHUB_USER}/house-price-api:latest
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+
+  client:
+    container_name: house_prices_client
+    image: ${DOCKERHUB_USER:?Définir DOCKERHUB_USER}/house-price-dashboard:latest
+    env_file:
+      - .env
+    ports:
+      - "3050:3000"
+    depends_on:
+      - api

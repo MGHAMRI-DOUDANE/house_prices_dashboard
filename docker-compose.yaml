@@ -1,0 +1,22 @@
+# ===============================================================
+#  OPTION A — build des images SUR la machine (local ou EC2)
+#  Usage : docker compose up -d --build
+# ===============================================================
+services:
+  api:
+    container_name: house_prices_api
+    build: ./1-api
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+
+  client:
+    container_name: house_prices_client
+    build: ./2-client
+    env_file:
+      - ./2-client/.env
+    ports:
+      - "3050:3000"
+    depends_on:
+      - api
